@@ -1,10 +1,22 @@
 # Akko Mineral 02 · USB wake (A6)
 
-Experimental firmware patch for **Mineral 02 REV0009** in wired mode. [По-русски](#русский)
+**Wired keyboard works in BIOS but stops responding before Windows login?** On the tested Mineral 02, the backlight went dark and pressing a key could make the white indicator blink without restoring input. After a cold start, the keyboard sometimes stayed asleep from the outset. Unplugging and reconnecting USB brought it back.
 
-On the affected keyboard, the PC could reach the Windows login screen while the keyboard stayed asleep. Reconnecting the cable restored input. A6 adds a USB wake source to the factory deep sleep path so the keyboard can detect host activity when the PC starts, even if the port remained powered.
+A6 lets USB activity wake the **keyboard** when the PC starts or restarts, including when the port supplies standby power. It keeps the factory sleep timer (about 10 seconds) and normal key wake behavior. This patch does not turn on the PC.
 
-**Only one keyboard has been tested.** This project is independent of Akko. It contains patch source and tests. Bring your own matching factory backup. Never upload personal dumps or use an image from another keyboard.
+[Русский](#русский) · [A6 release and checksums](https://github.com/Sergeydmitr/akko-mineral02-usb-wake/releases/tag/A6) · [AI build guide](AGENTS.md)
+
+> [!CAUTION]
+> **FLASH AT YOUR OWN RISK.** Unofficial, experimental firmware tested on one **Akko Mineral 02 REV0009**. Flashing can erase settings or leave the keyboard unusable. The authors provide no warranty and accept no liability for damage, data loss or other consequences to the extent permitted by law.
+
+> [!WARNING]
+> **Stop if the factory SHA-256 differs.** The model name alone is insufficient. V7 and other revisions are unsupported. Keep a verified backup and confirm a recovery method first. Holding Esc at startup can reset settings and may fail if startup code is damaged.
+
+## Build with an AI assistant
+
+Open this repository in a local coding assistant that can run commands. Keep your backup private. Give the assistant a local path and this prompt.
+
+> Follow [AGENTS.md](AGENTS.md). Check my factory dump at `<local path>` and build A6 offline if compatible. Report the hashes, changed ranges and test results. If the dump differs, explain what needs review. Do not flash the keyboard or upload my dump.
 
 ## Build and verify
 
@@ -22,7 +34,7 @@ python -m pip install -r requirements.txt
 Get-FileHash .\Akko-REV0009-A6-Stock-USB.bin
 ```
 
-The build runs locally and never writes to a device. Keep a verified backup and establish a recovery method before modifying flash. A full image may include settings. Blindly writing it can erase them or leave the keyboard unusable. Booting with Esc held depends on working startup code and can reset settings.
+The build only creates local files. The **256 KiB** output hash above covers the full image. The **75,740-byte** release BIN omits trailing zeros. Check that download against [SHA256SUMS.txt](https://github.com/Sergeydmitr/akko-mineral02-usb-wake/releases/download/A6/SHA256SUMS.txt). The test keyboard was updated in separate blocks. Writing the release BIN in one pass has not been tested on hardware.
 
 ## What changes
 
@@ -34,10 +46,22 @@ The Unicorn tests exercise the factory and patched code with simulated registers
 
 ## Русский
 
-A6 добавляет пробуждение по активности USB при включении ПК. На исходной клавиатуре после загрузки Windows приходилось переподключать кабель. Заводской таймер сна около 10 секунд и обработка клавиш сохранены. Проверено на одном экземпляре Mineral 02 REV0009.
+**Клавиатура работает в BIOS, а на экране входа Windows уже не реагирует?** На тестовой Mineral 02 при переходе от BIOS к Windows гасла подсветка. После нажатия клавиши белый индикатор мог мигать, но ввод не работал. При холодном запуске клавиатура иногда вообще не просыпалась. Помогало переподключение USB-кабеля.
 
-Для сборки нужен собственный заводской дамп 256 КиБ. Сверьте SHA-256 с таблицей выше. Если он отличается, остановитесь. Даже настройки клавиатуры могут влиять на хеш. Команды выше собирают образ и запускают тесты без записи на устройство. Дампы и готовая прошивка в репозиторий не входят.
+A6 позволяет активности USB разбудить **клавиатуру** при включении или перезагрузке ПК, даже если порт продолжал подавать питание после выключения. Сохранены заводской таймер сна около 10 секунд и пробуждение клавишей.
 
-Перед прошивкой сохраните проверенную резервную копию и убедитесь, что сможете восстановить клавиатуру. Запись полного образа может стереть настройки или вывести устройство из строя. Вход через Esc зависит от исправности стартового кода и может сбросить настройки.
+> [!CAUTION]
+> **ВСЕ ДЕЙСТВИЯ ВЫ ВЫПОЛНЯЕТЕ НА СВОЙ СТРАХ И РИСК.** Это неофициальная экспериментальная прошивка. Проверена на одном экземпляре **Akko Mineral 02 REV0009**. Возможны потеря настроек и полный отказ клавиатуры. Авторы не дают гарантий и в пределах, допускаемых законом, не несут ответственности за ущерб, потерю данных и другие последствия.
+
+> [!WARNING]
+> **Если SHA-256 заводского дампа отличается, остановитесь.** Одного совпадения названия модели недостаточно. V7 и другие ревизии не поддерживаются. Сохраните проверенную резервную копию и заранее уточните способ восстановления. Зажатая при подключении Esc может сбросить настройки. При повреждении стартового кода этот способ может не сработать.
+
+### Сборка с ИИ
+
+Откройте проект в локальном ИИ-ассистенте с доступом к файлам и терминалу. Замените путь в запросе на свой. Дамп оставьте на компьютере.
+
+> Прочитай [AGENTS.md](AGENTS.md). Проверь мой заводской дамп по пути `<путь к файлу>`. Если он совместим, собери A6 локально. Покажи хеши, изменённые диапазоны и результаты тестов. Если дамп отличается, объясни, что нужно проверить. Не прошивай клавиатуру и никуда не отправляй дамп.
+
+[Команды и контрольные суммы](#build-and-verify) относятся к полному образу 256 КиБ. В [релизе A6](https://github.com/Sergeydmitr/akko-mineral02-usb-wake/releases/tag/A6) у файла BIN удалены нули в конце, поэтому его размер составляет 75 740 байт. Сверяйте его с SHA256SUMS.txt из того же релиза. На тестовой клавиатуре запись шла отдельными блоками. Прошивка одним файлом на устройстве не проверялась.
 
 Для проверки оставьте дежурное питание USB включённым (на тестовом ПК ErP Disabled). Выключите ПК, подождите минуту и проверьте подключение в BIOS и Windows. Повторите опыт, нажав клавишу при выключенном ПК. Дождитесь повторного засыпания и включите компьютер. Эмулятор не заменяет эту проверку.
