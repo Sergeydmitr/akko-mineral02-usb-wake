@@ -1,0 +1,13 @@
+*.bin
+*.hex
+*.raw
+*.elf
+*.o
+*.zip
+*.log
+*.txt
+!requirements.txt
+__pycache__/
+.venv/
+.zig-cache/
+zig-cache/
